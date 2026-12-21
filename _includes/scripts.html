@@ -83,7 +83,7 @@
   </script>
   
   <script>
-  (function() {
+  document.addEventListener('DOMContentLoaded', function() {
     const toggleBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
     const savedTheme = localStorage.getItem('theme') || 'light';
@@ -98,14 +98,15 @@
     applyTheme(savedTheme);
 
     if (toggleBtn) {
-      toggleBtn.addEventListener('click', function() {
+      toggleBtn.addEventListener('click', function(e) {
+        e.preventDefault();
         const current = document.documentElement.getAttribute('data-theme');
         const next = current === 'dark' ? 'light' : 'dark';
         localStorage.setItem('theme', next);
         applyTheme(next);
       });
     }
-  })();
+  });
 </script>
   
 {% endif %}

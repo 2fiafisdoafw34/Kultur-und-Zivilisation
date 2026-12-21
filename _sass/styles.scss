@@ -27,8 +27,8 @@
 
 // 1. Tipografía Sans-Serif limpia y colores dinámicos
 body {
-  background-color: var(--bg-page);
-  color: var(--text-main);
+  background-color: var(--bg-page) !important;
+  color: var(--text-main) !important;
   font-family: 'Source Sans 3', 'Inter', Calibri, Arial, sans-serif;
   font-size: 1.18rem;
   line-height: 1.72;
@@ -38,13 +38,19 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Inter', Calibri, Arial, sans-serif;
   font-weight: 700;
-  color: var(--text-heading);
+  color: var(--text-heading); !important;
   letter-spacing: -0.015em;
 }
 
-// 2. Cuerpo del texto justificado (evita espacios irregulares con hyphens)
-article p,
-article li {
+// Excepción para que el título blanco de la cabecera estilo Aeon no cambie en modo claro
+header.masthead h1,
+header.masthead .subheading {
+  color: #FAF9F6 !important;
+}
+
+// 2. Cuerpo del texto justificado en ensayos y páginas
+.col-lg-8.col-md-10 p:not(.post-meta):not(.copyright),
+.col-lg-8.col-md-10 li:not(.list-inline-item) {
   text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
@@ -116,7 +122,7 @@ header.masthead {
 }
 
 // 4. Subtítulos, citas y figuras
-article h2 {
+.col-lg-8.col-md-10 h2:not(.post-title):not(.subheading) {
   font-size: 1.65rem;
   margin-top: 2.8rem;
   margin-bottom: 1rem;
@@ -124,7 +130,7 @@ article h2 {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-article h3 {
+.col-lg-8.col-md-10 h3:not(.post-subtitle) {
   font-size: 1.32rem;
   margin-top: 2.1rem;
   margin-bottom: 0.8rem;
