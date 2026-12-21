@@ -1,38 +1,69 @@
 // Import Core Clean Blog SCSS
 @import "../assets/vendor/startbootstrap-clean-blog/scss/styles.scss";
 
-// Importación de tipografías editoriales (EB Garamond para lectura e Inter para metadatos)
+// Importación de tipografías modernas sin remates (estilo Calibri/Arial editorial)
 @import url('https://googleapis.com');
 
-// 1. Fondo tono papel cálido y tipografía clásica de revista humanística
+// Variables de color para Modo Claro (por defecto) y Modo Oscuro
+:root {
+  --bg-page: #FAF9F6;
+  --text-main: #1F2328;
+  --text-heading: #111315;
+  --text-muted: #596068;
+  --border-subtle: #E2E0D8;
+  --accent-color: #8B2635;
+  --card-bg: #F2F0EA;
+}
+
+[data-theme="dark"] {
+  --bg-page: #141619;
+  --text-main: #DCDAD5;
+  --text-heading: #F4F3EF;
+  --text-muted: #9BA1A6;
+  --border-subtle: #2A2E33;
+  --accent-color: #D46A78;
+  --card-bg: #1D2024;
+}
+
+// 1. Tipografía Sans-Serif limpia y colores dinámicos
 body {
-  background-color: #FAF9F6;
-  color: #1C1B18;
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.25rem; // 20px base para lectura descansada
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Source Sans 3', 'Inter', Calibri, Arial, sans-serif;
+  font-size: 1.18rem;
   line-height: 1.72;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-weight: 600;
-  color: #111111;
-  letter-spacing: -0.01em;
+  font-family: 'Inter', Calibri, Arial, sans-serif;
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: -0.015em;
 }
 
-// 2. Cabecera estilo Aeon (imagen nítida arriba y degradado oscuro solo en la base)
+// 2. Cuerpo del texto justificado (evita espacios irregulares con hyphens)
+article p,
+article li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  margin-bottom: 1.4rem;
+}
+
+// 3. Cabecera estilo Aeon (degradado inferior y tipografía limpia)
 header.masthead {
+  position: relative;
   min-height: 75vh;
   display: flex;
   align-items: flex-end;
   padding-bottom: 3.5rem;
   background-color: #16181A;
 
-  // Anula el filtro gris uniforme que oscurece toda la foto en Clean Blog
   .overlay {
     background: linear-gradient(
       to top,
-      rgba(15, 15, 15, 0.90) 0%,
+      rgba(15, 15, 15, 0.92) 0%,
       rgba(15, 15, 15, 0.45) 45%,
       rgba(15, 15, 15, 0.05) 100%
     );
@@ -47,16 +78,16 @@ header.masthead {
 
     h1 {
       color: #FAF9F6;
-      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-      font-weight: 500;
-      line-height: 1.15;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.18;
       margin-bottom: 0.75rem;
     }
 
     .subheading {
-      font-family: 'EB Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 1.45rem;
+      font-family: 'Source Sans 3', sans-serif;
+      font-style: normal;
+      font-size: 1.35rem;
       font-weight: 400;
       color: #E2DFD7;
       line-height: 1.4;
@@ -65,46 +96,50 @@ header.masthead {
     .meta {
       font-family: 'Inter', sans-serif;
       font-size: 0.78rem;
-      font-style: normal;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: #C4BFB6;
       margin-top: 1.2rem;
     }
   }
+
+  .masthead-credit {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 1.25rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    color: rgba(250, 249, 246, 0.65);
+    z-index: 2;
+    pointer-events: none;
+  }
 }
 
-// 3. Caja de lectura académica y jerarquía de párrafos
-article p {
-  margin-bottom: 1.45rem;
-}
-
+// 4. Subtítulos, citas y figuras
 article h2 {
-  font-size: 1.85rem;
+  font-size: 1.65rem;
   margin-top: 2.8rem;
   margin-bottom: 1rem;
   padding-bottom: 0.35rem;
-  border-bottom: 1px solid #E5E2DC;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 article h3 {
-  font-size: 1.45rem;
-  font-style: italic;
+  font-size: 1.32rem;
   margin-top: 2.1rem;
   margin-bottom: 0.8rem;
 }
 
-// 4. Citas textuales de fuentes primarias o historiografía
 blockquote {
-  border-left: 3px solid #8B2635; // Acento borgoña editorial
-  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 3px solid var(--accent-color);
+  background-color: var(--card-bg);
+  padding: 0.9rem 1.4rem;
   margin: 2rem 0;
   font-style: italic;
-  color: #3A3832;
-  font-size: 1.18rem;
+  color: var(--text-main);
+  font-size: 1.12rem;
 }
 
-// 5. Imágenes en el cuerpo y pies de foto técnicos (<figure> y <figcaption>)
 figure {
   margin: 2.5rem 0;
   text-align: center;
@@ -113,7 +148,6 @@ figure {
     max-width: 100%;
     height: auto;
     border-radius: 2px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
   }
 }
 
@@ -121,55 +155,48 @@ figcaption,
 .caption {
   font-family: 'Inter', sans-serif;
   font-size: 0.82rem;
-  font-style: normal;
-  color: #5C5850;
-  text-align: left;
+  color: var(--text-muted);
+  text-align: justify;
   line-height: 1.5;
   margin-top: 0.65rem;
   padding-bottom: 0.65rem;
-  border-bottom: 1px solid #E5E2DC;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-// 6. Notas al pie y sangría francesa para la bibliografía final
+// 5. Bibliografía y notas al pie
 .footnotes {
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   line-height: 1.6;
-  color: #3F3D38;
+  color: var(--text-muted);
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #D6D2C8;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .bibliografia p,
 .bibliografia li {
   padding-left: 2em;
   text-indent: -2em;
+  text-align: left; // Las referencias APA se leen mejor alineadas a la izquierda
   margin-bottom: 0.75rem;
-  font-size: 1.08rem;
+  font-size: 1.02rem;
 }
 
-// 7. Navegación superior limpia
-#mainNav {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+// 6. Adaptación de elementos de Bootstrap al Modo Oscuro
+hr {
+  border-top-color: var(--border-subtle);
 }
 
-// Crédito discreto de la imagen de portada estilo Aeon
-header.masthead {
-  position: relative;
-
-  .masthead-credit {
-    position: absolute;
-    bottom: 0.75rem;
-    right: 1.25rem;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.04em;
-    color: rgba(250, 249, 246, 0.65);
-    z-index: 2;
-    pointer-events: none;
+.post-preview > a {
+  color: var(--text-heading);
+  &:hover, &:focus {
+    color: var(--accent-color);
   }
+}
+
+.post-preview > .post-meta,
+footer .copyright {
+  color: var(--text-muted);
 }
 
 .badge-lang {
@@ -177,10 +204,17 @@ header.masthead {
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #8B2635;
-  border: 1px solid #8B2635;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
   padding: 0.1rem 0.4rem;
   border-radius: 2px;
-  vertical-align: middle;
+}
+
+[data-theme="dark"] #mainNav.is-fixed {
+  background-color: rgba(20, 22, 25, 0.95);
+  border-bottom-color: var(--border-subtle);
+  .navbar-brand, .navbar-nav > li.nav-item > a {
+    color: var(--text-heading);
+  }
 }
 
