@@ -1,0 +1,33 @@
+es:
+  inicio: "Inicio"
+  acerca: "Acerca de"
+  ensayos: "Ensayos"
+  contacto: "Contacto"
+  por: "Por"
+  el: "el"
+  lectura: "min de lectura"
+  ver_todos: "Ver todos los ensayos"
+  otros_idiomas: "Leer este ensayo en:"
+
+pt:
+  inicio: "Início"
+  acerca: "Sobre"
+  ensayos: "Ensaios"
+  contacto: "Contato"
+  por: "Por"
+  el: "em"
+  lectura: "min de leitura"
+  ver_todos: "Ver todos os ensaios"
+  otros_idiomas: "Ler este ensaio em:"
+
+en:
+  inicio: "Home"
+  acerca: "About"
+  ensayos: "Essays"
+  contacto: "Contact"
+  por: "By"
+  el: "on"
+  lectura: "min read"
+  ver_todos: "View all essays"
+  otros_idiomas: "Read this essay in:"
+

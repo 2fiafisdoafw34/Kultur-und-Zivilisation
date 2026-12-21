@@ -154,3 +154,21 @@ figcaption,
   font-size: 0.8rem;
   letter-spacing: 0.08em;
 }
+
+// Crédito discreto de la imagen de portada estilo Aeon
+header.masthead {
+  position: relative;
+
+  .masthead-credit {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 1.25rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: rgba(250, 249, 246, 0.65);
+    z-index: 2;
+    pointer-events: none;
+  }
+}
+
