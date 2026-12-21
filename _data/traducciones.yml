@@ -1,7 +1,7 @@
 es:
   inicio: "Inicio"
   acerca: "Acerca de"
-  ensayos: "Ensayos"
+  ensayos: "Archivo"
   contacto: "Contacto"
   por: "Por"
   el: "el"
@@ -12,7 +12,7 @@ es:
 pt:
   inicio: "Início"
   acerca: "Sobre"
-  ensayos: "Ensaios"
+  ensayos: "Arquivo"
   contacto: "Contato"
   por: "Por"
   el: "em"
@@ -23,7 +23,7 @@ pt:
 en:
   inicio: "Home"
   acerca: "About"
-  ensayos: "Essays"
+  ensayos: "Archive"
   contacto: "Contact"
   por: "By"
   el: "on"
