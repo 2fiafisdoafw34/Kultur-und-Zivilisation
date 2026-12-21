@@ -1,9 +1,10 @@
 title:              Kultur und Zivilisation
 email:              2fiafisdoafw34@github.com
 description:        Divulgación académica en Historia y Arqueología
-author:             Start Bootstrap
+author:             2fiafisdoafw34
 baseurl:            "/Kultur-und-Zivilisation"
 url:                "https://github.io"
+permalink: /:year/:month/:day/:title.html
 
 # Social Profiles
 twitter_username:   SBootstrap
