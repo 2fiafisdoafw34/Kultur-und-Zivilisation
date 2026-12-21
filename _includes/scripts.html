@@ -81,8 +81,11 @@
       $('#success').html('');
     });
   </script>
-  
-  <script>
+    
+{% endif %}
+
+<!-- Modo oscuro -->
+<script>
   document.addEventListener('DOMContentLoaded', function() {
     const toggleBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
@@ -108,5 +111,3 @@
     }
   });
 </script>
-  
-{% endif %}
