@@ -2,9 +2,10 @@
 layout: default
 ---
 
+{% assign t = site.data.traducciones[page.lang] | default: site.data.traducciones['es'] %}
+
 <!-- Page Header -->
 {% if page.background %}
-<{% if page.background %}
 <header class="masthead" style="background-image: url('{{ page.background | prepend: site.baseurl | replace: '//', '/' }}')">
 {% else %}
 <header class="masthead">
@@ -18,9 +19,9 @@ layout: default
           {% if page.subtitle %}
           <h2 class="subheading">{{ page.subtitle }}</h2>
           {% endif %}
-          <span class="meta">Por
+          <span class="meta">{{ t.por }}
             <a href="#">{% if page.author %}{{ page.author }}{% else %}{{ site.author }}{% endif %}</a>
-            el {{ page.date | date: '%d/%m/%Y' }} &middot; {% include read_time.html content=page.content %}
+            {{ t.el }} {{ page.date | date: '%d/%m/%Y' }} &middot; {% include read_time.html content=page.content lang=page.lang %}
           </span>
         </div>
       </div>
@@ -31,47 +32,42 @@ layout: default
   {% endif %}
 </header>
 
+<div class="container">
+  <div class="row">
+    <div class="col-lg-8 col-md-10 mx-auto">
 
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
-
-        
-        {% assign t = site.data.traducciones[page.lang] | default: site.data.traducciones['es'] %}
-{% if page.ref %}
-  {% assign traducciones = site.posts | where: "ref", page.ref %}
-  {% if traducciones.size > 1 %}
-  <div class="lang-switcher mb-4" style="font-family: 'Inter', sans-serif; font-size: 0.85rem; color: #5C5850; border-bottom: 1px solid #E5E2DC; padding-bottom: 0.75rem;">
-    <strong>{{ t.otros_idiomas }}</strong>
-    {% for item in traducciones %}
-      {% if item.lang != page.lang %}
-        <a href="{{ item.url | relative_url }}" class="ml-2" style="text-transform: uppercase; letter-spacing: 0.05em;">
-          {% if item.lang == 'es' %}Español{% elsif item.lang == 'pt' %}Português{% elsif item.lang == 'en' %}English{% endif %}
-        </a>
-      {% endif %}
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endif %}
-
-        
-        {{ content }}
-
-        <hr>
-
-        <div class="clearfix">
-
-          {% if page.previous.url %}
-          <a class="btn btn-primary float-left" href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{ page.previous.title }}">&larr; Previous<span class="d-none d-md-inline">
-              Post</span></a>
-          {% endif %}
-          {% if page.next.url %}
-          <a class="btn btn-primary float-right" href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{ page.next.title }}">Next<span class="d-none d-md-inline">
-              Post</span> &rarr;</a>
-          {% endif %}
-
+      {% if page.ref %}
+        {% assign traducciones = site.posts | where: "ref", page.ref %}
+        {% if traducciones.size > 1 %}
+        <div class="lang-switcher mb-4" style="font-family: 'Inter', sans-serif; font-size: 0.85rem; color: #5C5850; border-bottom: 1px solid #E5E2DC; padding-bottom: 0.75rem;">
+          <strong>{{ t.otros_idiomas }}</strong>
+          {% for item in traducciones %}
+            {% if item.lang != page.lang %}
+              <a href="{{ item.url | relative_url }}" class="ml-2" style="text-transform: uppercase; letter-spacing: 0.05em;">
+                {% if item.lang == 'es' %}Español{% elsif item.lang == 'pt' %}Português{% elsif item.lang == 'en' %}English{% endif %}
+              </a>
+            {% endif %}
+          {% endfor %}
         </div>
+        {% endif %}
+      {% endif %}
+
+      {{ content }}
+
+      <hr>
+
+      <div class="clearfix">
+
+        {% if page.previous.url %}
+        <a class="btn btn-primary float-left" href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{ page.previous.title }}">&larr; Anterior</a>
+        {% endif %}
+        {% if page.next.url %}
+        <a class="btn btn-primary float-right" href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{ page.next.title }}">Siguiente &rarr;</a>
+        {% endif %}
 
       </div>
+
     </div>
   </div>
+</div>
+
