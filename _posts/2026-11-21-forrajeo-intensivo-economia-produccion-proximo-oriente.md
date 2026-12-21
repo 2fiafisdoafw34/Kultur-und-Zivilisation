@@ -2,7 +2,7 @@
 layout: post
 title: "Del forrajeo intensivo a la economía de producción"
 subtitle: "Transformaciones económicas y sociales en el Próximo Oriente entre ca. 12.500 y 8.500 a.C."
-author: "Joakin Enrique Molina Escalante"
+author: "2fiafisdoafw34"
 date: 2026-11-21 08:00:00 -0400
 lang: es
 ref: forrajeo-economia-produccion-proximo-oriente
