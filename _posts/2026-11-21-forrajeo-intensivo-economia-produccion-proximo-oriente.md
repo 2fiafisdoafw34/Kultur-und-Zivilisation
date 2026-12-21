@@ -11,7 +11,7 @@ image_credit: "Mapa del Creciente Fértil y yacimientos neolíticos (ca. 7500 a.
 categories: [Arqueología, Historia Antigua, Historia Económica]
 ---
 
-*Entre aproximadamente 12.500 y 8.500 a.C., el Próximo Oriente experimentó el tránsito de sistemas basados en el forrajeo intensivo de recursos silvestres hacia economías de producción de alimentos. Este ensayo examina dicha transición desde una perspectiva de historia económica y social, situando a las redes de intercambio a larga distancia como un componente estructural de la reconfiguración comunitaria y territorial.*[^1]
+*Entre aproximadamente 12.500 y 8.500 a.C., el Próximo Oriente experimentó el tránsito de sistemas basados en el forrajeo intensivo de recursos silvestres hacia economías de producción de alimentos. Este ensayo examina dicha transición desde una perspectiva de historia económica y social, situando a las redes de intercambio a larga distancia como un componente estructural de la reconfiguración comunitaria y territorial.*
 
 ## 1. Introducción
 
@@ -166,6 +166,4 @@ Wright, G. A. (1969). *Obsidian analyses and prehistoric Near Eastern trade: 750
   <img src="{{ '/img/posts/creciente-fertil-mapa-07.jpg' | relative_url }}" alt="Mapa 7: Creciente Fértil hacia 7500 a.C.">
   <figcaption><strong>Mapa 7.</strong> Creciente Fértil hacia 7500 a.C. con sus principales yacimientos (Middle PPNB) (Colaboradores de Wikipedia, 2026).</figcaption>
 </figure>
-
-[^1]: Ensayo elaborado originalmente en el marco de la materia *Arqueología del Viejo Mundo I* (Carrera de Arqueología, Universidad Mayor de San Andrés, La Paz, noviembre de 2026).
 
