@@ -224,3 +224,17 @@ footer .copyright {
   }
 }
 
+// Adaptación del formulario de contacto al Modo Oscuro
+.floating-label-form-group {
+  border-bottom-color: var(--border-subtle) !important;
+
+  input,
+  textarea {
+    color: var(--text-main) !important;
+  }
+
+  label {
+    color: var(--text-muted) !important;
+  }
+}
+

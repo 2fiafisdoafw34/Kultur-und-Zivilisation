@@ -1,10 +1,12 @@
 ---
 layout: page
-title: Posts
+title: Ensayos
+description: Archivo completo de publicaciones y artículos.
 background: '/img/bg-post.jpg'
 ---
 
 {% for post in paginator.posts %}
+{% assign t_post = site.data.traducciones[post.lang] | default: site.data.traducciones['es'] %}
 
 <article class="post-preview">
   <a href="{{ post.url | prepend: site.baseurl | replace: '//', '/' }}">
@@ -15,13 +17,18 @@ background: '/img/bg-post.jpg'
     <h3 class="post-subtitle">{{ post.excerpt | strip_html | truncatewords: 15 }}</h3>
     {% endif %}
   </a>
-  <p class="post-meta">Posted by
+  <p class="post-meta">
+    {% if post.lang %}
+    <span class="badge-lang">{{ post.lang | upcase }}</span> &middot;
+    {% endif %}
+    {{ t_post.por }}
     {% if post.author %}
     {{ post.author }}
     {% else %}
     {{ site.author }}
     {% endif %}
-    on {{ post.date | date: '%B %d, %Y' }} &middot; {% include read_time.html content=post.content %}
+    {{ t_post.el }}
+    {{ post.date | date: '%d/%m/%Y' }} &middot; {% include read_time.html content=post.content lang=post.lang %}
   </p>
 </article>
 
@@ -29,20 +36,21 @@ background: '/img/bg-post.jpg'
 
 {% endfor %}
 
-<!-- Pager -->
+<!-- Paginación -->
 {% if paginator.total_pages > 1 %}
 
 <div class="clearfix">
 
   {% if paginator.previous_page %}
   <a class="btn btn-primary float-left" href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr;
-    Newer<span class="d-none d-md-inline"> Posts</span></a>
+    Ensayos<span class="d-none d-md-inline"> recientes</span></a>
   {% endif %}
 
   {% if paginator.next_page %}
-  <a class="btn btn-primary float-right" href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older<span class="d-none d-md-inline"> Posts</span> &rarr;</a>
+  <a class="btn btn-primary float-right" href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Ensayos<span class="d-none d-md-inline"> anteriores</span> &rarr;</a>
   {% endif %}
 
 </div>
 
 {% endif %}
+
