@@ -238,3 +238,59 @@ footer .copyright {
   }
 }
 
+// Barra de navegación superior permanente y sólida (sin transparencia sobre imágenes)
+#mainNav {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(250, 249, 246, 0.96) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+
+  .navbar-brand,
+  .navbar-nav > li.nav-item > a,
+  #theme-toggle {
+    color: #1F2328 !important;
+
+    &:hover,
+    &:focus {
+      color: var(--accent-color) !important;
+    }
+  }
+
+  .navbar-toggler {
+    color: #1F2328 !important;
+    border-color: var(--border-subtle) !important;
+  }
+}
+
+// Variante oscura permanente cuando está activo el Modo Oscuro
+[data-theme="dark"] #mainNav {
+  background-color: rgba(20, 22, 25, 0.96) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+
+  .navbar-brand,
+  .navbar-nav > li.nav-item > a,
+  #theme-toggle {
+    color: #FAF9F6 !important;
+
+    &:hover,
+    &:focus {
+      color: var(--accent-color) !important;
+    }
+  }
+
+  .navbar-toggler {
+    color: #FAF9F6 !important;
+    border-color: var(--border-subtle) !important;
+  }
+}
+
+// Compensa la altura de la barra fija para que no tape la parte superior de la cabecera
+header.masthead {
+  padding-top: 4.5rem;
+}
+
