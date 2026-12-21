@@ -1,5 +1,6 @@
-{% assign t = site.data.traducciones[page.lang] | default: site.data.traducciones['es'] %}
-<span class="reading-time" title="Reading time">
+{% assign current_lang = include.lang | default: page.lang | default: 'es' %}
+{% assign t = site.data.traducciones[current_lang] | default: site.data.traducciones['es'] %}
+<span class="reading-time">
   {% assign words = include.content | number_of_words %}
   {% if words < 360 %} 1 {{ t.lectura }} {% else %} {{ words | divided_by:180 }} {{ t.lectura }} {% endif %}
 </span>
