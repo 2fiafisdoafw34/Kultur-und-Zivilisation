@@ -6,7 +6,7 @@
     <div class="row">
       <div class="col-lg-8 col-md-10 mx-auto">
         <ul class="list-inline text-center">
-          {% if site.email %}
+          {% if site.email and site.email != "" %}
           <li class="list-inline-item">
             <a href="mailto:{{ site.email | encode_email }}" aria-label="Correo electrónico">
               <span class="fa-stack fa-lg">
@@ -16,9 +16,9 @@
             </a>
           </li>
           {% endif %}
-          {% if site.twitter_username %}
+          {% if site.twitter_username and site.twitter_username != "" %}
           <li class="list-inline-item">
-            <a href="https://twitter.com{{ site.twitter_username }}" aria-label="Twitter">
+            <a href="https://x.com{{ site.twitter_username }}" target="_blank" rel="noopener" aria-label="X (Twitter)">
               <span class="fa-stack fa-lg">
                 <i class="fas fa-circle fa-stack-2x"></i>
                 <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
@@ -26,12 +26,42 @@
             </a>
           </li>
           {% endif %}
-          {% if site.github_username %}
+          {% if site.facebook_username and site.facebook_username != "" %}
           <li class="list-inline-item">
-            <a href="https://github.com{{ site.github_username }}" aria-label="GitHub">
+            <a href="https://facebook.com{{ site.facebook_username }}" target="_blank" rel="noopener" aria-label="Facebook">
               <span class="fa-stack fa-lg">
                 <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+                <i class="fab fa-facebook-f fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          {% endif %}
+          {% if site.youtube_handle and site.youtube_handle != "" %}
+          <li class="list-inline-item">
+            <a href="https://youtube.com{{ site.youtube_handle }}" target="_blank" rel="noopener" aria-label="YouTube">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fab fa-youtube fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          {% endif %}
+          {% if site.instagram_username and site.instagram_username != "" %}
+          <li class="list-inline-item">
+            <a href="https://instagram.com{{ site.instagram_username }}" target="_blank" rel="noopener" aria-label="Instagram">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          {% endif %}
+          {% if site.tiktok_username and site.tiktok_username != "" %}
+          <li class="list-inline-item">
+            <a href="https://tiktok.com@{{ site.tiktok_username }}" target="_blank" rel="noopener" aria-label="TikTok">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fab fa-tiktok fa-stack-1x fa-inverse"></i>
               </span>
             </a>
           </li>
